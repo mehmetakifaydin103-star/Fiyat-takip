@@ -4,6 +4,7 @@ import re
 import sys
 
 import requests
+from curl_cffi import requests as tarayici
 from bs4 import BeautifulSoup
 
 # Takip edilecek sayfalar. Yeni sayfa eklemek icin listeye bir satir daha ekle.
@@ -97,7 +98,7 @@ def main():
 
     yeni = {}
     for url in SAYFALAR:
-        r = requests.get(url, headers=HEADERS, timeout=30)
+        r = tarayici.get(url, impersonate="chrome", headers={"Accept-Language": "tr-TR,tr;q=0.9"}, timeout=30)
         print(url, "->", r.status_code)
         r.raise_for_status()
         yeni.update(urunleri_oku(r.text))
